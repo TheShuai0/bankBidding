@@ -1,0 +1,27 @@
+/** 错误码与后端 com.bankBidding.common.ErrorCode 保持一致 */
+export const ErrorCode = {
+  OK: 0,
+  PARAM_INVALID: 40000,
+  UNAUTHORIZED: 40100,
+  FORBIDDEN: 40300,
+  NOT_FOUND: 40400,
+  BID_ALREADY_SUBMITTED: 40901,
+  BID_STEP_INVALID: 40902,
+  BID_BELOW_MIN: 40903,
+  BID_ABOVE_MAX: 40904,
+  BID_CLOSED: 40905,
+  BID_NOT_AUDITED: 40906,
+  SEASON_HAS_BID: 40907,
+  ROUND_HAS_BID: 40908,
+  SCORE_LOCKED: 41000,
+  EXPORT_FAILED: 41001,
+  WECOM_ERROR: 41002,
+  INTERNAL: 50000,
+} as const
+
+/** 这些错误由业务层自己处理提示，拦截层不要弹 toast（避免双提示） */
+export const SILENT_CODES: number[] = [
+  ErrorCode.BID_STEP_INVALID,
+  ErrorCode.BID_BELOW_MIN,
+  ErrorCode.BID_ABOVE_MAX,
+]

@@ -1,0 +1,8 @@
+# Cloudflare 命名隧道：永久地址 https://bid.xfjalex.top/ → 本机 80 端口
+tunnel: laborbid
+credentials-file: "C:\\Users\\My PC\\Desktop\\企微支行竞拍\\tools\\cloudflared\\home\\.cloudflared\\ad9dfeac-e81b-4bf2-ba0e-60536769154f.json"
+
+ingress:
+  - hostname: bid.xfjalex.top
+    service: http://127.0.0.1:80
+  - service: http_status:404

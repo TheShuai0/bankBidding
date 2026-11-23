@@ -1,0 +1,32 @@
+# ---------- 构建产物 ----------
+borf-bankBidding/target/
+bankBidding/node_modules/
+bankBidding/dist/
+bankBidding/.vite/
+vite.config.ts.timestamp-*
+*.tsbuildinfo
+
+# ---------- 可执行文件 / 大文件（自行下载或构建） ----------
+tools/cloudflared/cloudflared.exe
+*.jar
+*.zip
+*.exe
+
+# ---------- 运行时日志 ----------
+tools/ops/*.log
+tools/cloudflared/*.log
+*.log
+
+# ---------- 密钥 / 隧道凭证（不要提交） ----------
+tools/cloudflared/home/
+tools/cloudflared/*.pem
+bankBidding/.env.local
+bankBidding/.env.*.local
+bankBidding/.env.test
+
+# ---------- 编辑器 / 系统 ----------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

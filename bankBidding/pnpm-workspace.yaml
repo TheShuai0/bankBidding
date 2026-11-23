@@ -1,0 +1,5 @@
+strictDepBuilds: false
+onlyBuiltDependencies:
+  - esbuild
+  - vue-demi
+  - '@parcel/watcher'

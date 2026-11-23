@@ -1,0 +1,319 @@
+/* rpx 换算基准：手机上 1rpx = 100vw/750；PC 手机壳里 1rpx = 420px/750 */
+:root {
+  --rpx: calc(100vw / 750);
+}
+
+@media (min-width: 520px) {
+  :root {
+    --rpx: calc(420px / 750);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  background: #0d1b2a;
+  color: #1b2b3a;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  height: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+
+/* 数字框：默认最小宽度约 170px，在 420px 手机壳里会把整行撑出屏幕，必须允许压缩 */
+input[type='number'] {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  appearance: textfield;
+  -moz-appearance: textfield;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+/* 弹层宽度在手机上铺满，PC 手机壳里跟随 420px */
+.sheet-panel {
+  max-width: 420px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===================== 交互与动效基线 ===================== */
+:root {
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 280ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ring: 0 0 0 3px rgba(3, 109, 184, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 触屏：去掉点击高亮，统一按下反馈 */
+button,
+[role='button'],
+.tab,
+.mini,
+.btn,
+.chip,
+.mi,
+.hb,
+.link,
+.racts .link {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+
+  &:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+}
+
+/* 键盘可达：焦点环只在键盘操作时出现 */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: 12px;
+}
+
+input,
+textarea,
+select {
+  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+
+  &:focus {
+    border-color: rgba(3, 109, 184, 0.55) !important;
+    box-shadow: 0 0 0 3px rgba(3, 109, 184, 0.12);
+  }
+}
+
+/* 加载态：统一的呼吸，不转圈 */
+.loading {
+  animation: lb-pulse 1.4s ease-in-out infinite;
+}
+
+/* 页面切换：淡入 + 轻微上移，时长 200ms */
+.page-enter-active {
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.page-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-out);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-leave-to {
+  opacity: 0;
+}
+
+/* 列表错峰进入 */
+@keyframes lb-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes lb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 尊重系统「减少动态效果」 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===================== 内容节奏（卡片 / 列表 / 表格） ===================== */
+/* 卡片：默认只靠 1px 描边分层，指针设备悬浮时才抬一档（浮层感留给弹窗） */
+.card,
+.sec,
+.rcard,
+.acard,
+.item,
+.mi {
+  transition: box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover,
+  .sec:hover,
+  .rcard:hover,
+  .acard:hover {
+    box-shadow: 0 10rpx 28rpx rgba(16, 32, 52, 0.08);
+    border-color: rgba(3, 109, 184, 0.28);
+  }
+}
+
+/* 首屏内容错峰进入：只影响刚插入 DOM 的节点，重渲染不重播 */
+.sec,
+.rcard,
+.acard,
+.card {
+  animation: lb-rise var(--dur-slow) var(--ease-out) both;
+}
+
+.sec:nth-of-type(2),
+.rcard:nth-of-type(2),
+.acard:nth-of-type(2) {
+  animation-delay: 24ms;
+}
+.sec:nth-of-type(3),
+.rcard:nth-of-type(3),
+.acard:nth-of-type(3) {
+  animation-delay: 48ms;
+}
+.sec:nth-of-type(4),
+.rcard:nth-of-type(4),
+.acard:nth-of-type(4) {
+  animation-delay: 72ms;
+}
+.sec:nth-of-type(n + 5),
+.rcard:nth-of-type(n + 5),
+.acard:nth-of-type(n + 5) {
+  animation-delay: 96ms;
+}
+
+/* 页签 / 筛选片：选中态用底色 + 字重，不用下划线抖动 */
+.chip,
+.tab,
+.rt {
+  transition: color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+/* 统一空态容器 */
+.empty {
+  border: 1rpx dashed rgba(3, 109, 184, 0.22);
+  border-radius: 18rpx;
+  background: rgba(3, 109, 184, 0.03);
+  color: #7a8896;
+}
+
+/* 金额 / 计数：等宽数字，避免刷新抖动 */
+.num,
+.mv,
+.price,
+.clock,
+.count {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* ===================== 结构与滚动 ===================== */
+/* 页签栏吸顶，滚动时保持可切换（Hq / Admin 的 .tabs） */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+/* 全站隐藏视觉滚动条：页面（管理端网页版）与手机壳内部都不再出现右侧滚动条，
+   滚动能力保持不变（滚轮 / 触摸拖动 / 键盘 PageUp、PageDown / 触控板手势照常） */
+html,
+body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* 旧版 Edge / IE */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.phone-body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none; /* Chrome / Edge / Safari */
+}
+
+.phone-body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* 主按钮：渐变 + 投影，按下时投影收敛（页面自定义样式优先） */
+.btn,
+.mini.primary {
+  background-image: $g-button;
+  box-shadow: $sh-button;
+  border-color: transparent;
+
+  &:active:not(:disabled) {
+    box-shadow: $sh-press;
+  }
+}
+
+/* 不可用态统一：降透明度 + 禁用手感 */
+.mini:disabled,
+.btn:disabled,
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}

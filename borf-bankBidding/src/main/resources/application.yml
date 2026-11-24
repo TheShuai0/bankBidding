@@ -12,17 +12,11 @@ server:
 
 spring:
   application:
-    # 注册到 nacos 的服务名
+    # 服务名（仅用于日志与 actuator 展示，不做任何注册发现）
     name: borf-bankBidding
   profiles:
-    # 数据库、nacos、jwt 等部署相关配置都在 application-prod.yml
+    # 数据库、jwt 等部署相关配置都在 application-prod.yml
     active: ${SPRING_PROFILES_ACTIVE:prod}
-  flyway:
-    enabled: true
-    baseline-on-migrate: true
-    locations: classpath:db/migration
-    encoding: UTF-8
-    out-of-order: false
   jackson:
     time-zone: Asia/Shanghai
     default-property-inclusion: non_null
@@ -53,16 +47,6 @@ management:
   endpoint:
     health:
       show-details: never
-
-app:
-  wecom:
-    corp-id: ${WECOM_CORP_ID:}
-    agent-id: ${WECOM_AGENT_ID:}
-    corp-secret: ${WECOM_CORP_SECRET:}
-    # true：不调企微，code 直接当 wecom_userid（本地 / 微信开发者工具联调用）
-    mock: ${WECOM_MOCK:true}
-    auto-register-in-mock: true
-    base-url: https://qyapi.weixin.qq.com
 
 logging:
   pattern:

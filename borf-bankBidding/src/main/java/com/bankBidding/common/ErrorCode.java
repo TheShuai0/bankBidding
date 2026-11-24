@@ -20,8 +20,7 @@ public enum ErrorCode {
     SEASON_HAS_BID(40907, "该赛季已有申报记录，不可删除"),
     ROUND_HAS_BID(40908, "该轮已有申报记录，不可删除"),
 
-    WECOM_AUTH_FAILED(41000, "企微身份校验失败，请退出重进"),
-    USER_NOT_FOUND(41001, "当前企微账号未开通本应用权限，请联系劳动竞赛办公室"),
+    USER_NOT_FOUND(41001, "当前账号未开通本应用权限，请联系劳动竞赛办公室"),
     USER_DISABLED(41002, "账号已停用"),
 
     SERVER_ERROR(50000, "服务繁忙，请稍后重试");

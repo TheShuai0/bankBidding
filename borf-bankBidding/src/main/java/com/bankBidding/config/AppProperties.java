@@ -4,17 +4,18 @@ import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
+/**
+ * 应用自定义配置。
+ *
+ * <p>离线部署版本只保留 JWT 一项：数据库连接在 application-prod.yml，
+ * 不再有 Nacos 注册、Redis、企微外呼等需要外部服务的配置。
+ */
 @Data
 @Component
 @ConfigurationProperties(prefix = "app")
 public class AppProperties {
 
     private Jwt jwt = new Jwt();
-    private Wecom wecom = new Wecom();
-    private Nacos nacos = new Nacos();
 
     @Data
     public static class Jwt {
@@ -22,34 +23,5 @@ public class AppProperties {
         private String secret = "labor-bid-default-secret-change-me-please-32";
         /** 秒 */
         private long ttlSeconds = 7200;
-    }
-
-    @Data
-    public static class Wecom {
-        private String corpId = "";
-        private String agentId = "";
-        private String corpSecret = "";
-        /** true 时不调用企微，直接用 code 当作 wecom_userid（仅本地/联调） */
-        private boolean mock = true;
-        private String baseUrl = "https://qyapi.weixin.qq.com";
-        /** 未在 sys_user 中登记时，是否自动以默认机构+支行竞标人身份登录（仅 mock 模式生效） */
-        private boolean autoRegisterInMock = true;
-    }
-
-    /** Nacos 注册配置（见 application-prod.yml 的 app.nacos） */
-    @Data
-    public static class Nacos {
-        private boolean enabled = false;
-        private String serverAddr = "127.0.0.1:8848";
-        private String username = "";
-        private String password = "";
-        /** public 命名空间可留空 */
-        private String namespace = "";
-        private String group = "DEFAULT_GROUP";
-        private String serviceName = "";
-        private String clusterName = "DEFAULT";
-        /** 留空自动探测本机 IP */
-        private String ip = "";
-        private Map<String, String> metadata = new LinkedHashMap<>();
     }
 }

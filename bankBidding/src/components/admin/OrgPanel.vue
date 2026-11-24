@@ -276,67 +276,6 @@ onLoad(load)
   line-height: 1.7;
   color: $c-text-3;
 }
-/* 区域下拉框 */
-.dd {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-}
-.ddv {
-  height: 56rpx;
-  padding: 0 14rpx;
-  border: 1rpx solid $c-border;
-  border-radius: $r-sm;
-  background: $c-locked-bg;
-  @include flex-between;
-  cursor: pointer;
-}
-.ddt {
-  font-size: $fs-sm;
-  color: $c-text-1;
-  @include ellipsis;
-  &.ph {
-    color: $c-text-3;
-  }
-}
-.dda {
-  flex-shrink: 0;
-  margin-left: 8rpx;
-  font-size: 19rpx;
-  color: $c-text-3;
-  transition: transform $dur-fast $ease-out;
-  &.up {
-    transform: rotate(180deg);
-  }
-}
-.ddl {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  margin-top: 6rpx;
-  padding: 6rpx 0;
-  background: #ffffff;
-  border: 1rpx solid $c-border;
-  border-radius: $r-sm;
-  box-shadow: $sh-float;
-  z-index: 30;
-}
-.ddo {
-  padding: 12rpx 16rpx;
-  font-size: $fs-xs;
-  color: $c-text-2;
-  @include flex-between;
-  &.cur {
-    color: $c-primary;
-    font-weight: $fw-bold;
-    background: $c-card-bg;
-  }
-}
-.ddok {
-  font-size: 19rpx;
-  color: $c-primary;
-}
 .pick {
   padding: 6rpx 18rpx;
   border-radius: $r-pill;

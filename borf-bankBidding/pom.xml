@@ -23,7 +23,6 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <mybatis-plus.version>3.5.9</mybatis-plus.version>
     <springdoc.version>2.8.9</springdoc.version>
-    <nacos.version>3.0.3</nacos.version>
   </properties>
 
   <dependencies>
@@ -38,10 +37,6 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-actuator</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-data-redis</artifactId>
     </dependency>
 
     <dependency>
@@ -62,27 +57,11 @@
       <scope>runtime</scope>
     </dependency>
 
+    <!-- 离线部署：不引入 Flyway / Nacos / Redis，建表脚本见 db/init/，不依赖任何外网服务 -->
     <dependency>
-      <groupId>org.flywaydb</groupId>
-      <artifactId>flyway-core</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.flywaydb</groupId>
-      <artifactId>flyway-mysql</artifactId>
-    </dependency>
-
-<dependency>
       <groupId>org.springdoc</groupId>
       <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
       <version>${springdoc.version}</version>
-    </dependency>
-
-    <!-- Nacos 服务注册：直接用 nacos-client 3.0.3
-         （Spring Cloud Alibaba 2.2.3 只支持 Spring Boot 2.x，与本项目的 Boot 3.5 不兼容） -->
-    <dependency>
-      <groupId>com.alibaba.nacos</groupId>
-      <artifactId>nacos-client</artifactId>
-      <version>${nacos.version}</version>
     </dependency>
 
     <dependency>

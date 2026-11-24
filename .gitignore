@@ -13,9 +13,15 @@ tools/cloudflared/cloudflared.exe
 *.exe
 
 # ---------- 运行时日志 ----------
-tools/ops/*.log
+tools/ops/
 tools/cloudflared/*.log
 *.log
+*.log.err
+
+# ---------- 真实数据与账号清单（含敏感信息，不入库） ----------
+支行账号录入.xlsx
+*.xlsx
+数据表数据/
 
 # ---------- 密钥 / 隧道凭证（不要提交） ----------
 tools/cloudflared/home/
